@@ -110,6 +110,7 @@
     width: 150px; font: inherit; font-size: 15px; padding: 3px 8px; border-radius: 7px;
     border: 1.5px solid #c8d0dd; background: #fff; color: #1f2430; outline: none;
   }
+  input.ans.long-answer { width: min(560px, 100%); }
   input.ans:focus { border-color: var(--accent); }
   input.ans.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 600; }
   input.ans.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
@@ -164,7 +165,7 @@
     <button class="tab" data-subject="prepositions">介詞 <span class="tab-note">Prepositions · 5 份</span></button>
     <button class="tab" data-subject="tenses">時態 <span class="tab-note">Tenses · 10 份</span></button>
     <button class="tab" data-subject="linking-words">連接詞 <span class="tab-note">Linking Words · 26 題</span></button>
-    <button class="tab" data-subject="passive-voice">被動語態 <span class="tab-note">Passive Voice · 3 組</span></button>
+    <button class="tab" data-subject="passive-voice">被動語態 <span class="tab-note">Passive Voice · 4 組</span></button>
     <button class="tab" data-subject="vocab">詞彙 <span class="tab-note">Vocabulary · 高頻字</span></button>
     <button class="tab" data-subject="listening">聆聽 <span class="tab-note">Listening · A1</span></button>
   </aside>
@@ -448,7 +449,8 @@ const SUBJECTS = [
           "He is not awake [to|awake to 解「意識到」（注意用 to 不用 of）|p_to] his opportunities.",
           "The bullet missed the target [by|by + 差距（差幾公分）|p_by] a few centimetres."
         ]
-      }
+      },
+
     ]
   },
   {
@@ -998,6 +1000,29 @@ const SUBJECTS = [
           "At the moment, the final posters are print in the art room. → [At the moment, the final posters are being printed in the art room|At the moment the final posters are being printed in the art room|At the moment 表示正在進行，用 are being printed].",
           "The event will organised by the Student Council next Friday. → [The event will be organised by the Student Council next Friday|The event will be organised by the Student Council next Friday|未來式被動用 will be + 過去分詞]."
         ]
+      },
+      {
+        "title": "S2 Passive Voice Exercise 1",
+        "tag": "Sentence transformation",
+        "type": "input",
+        "instr": "Name: ____________________　Class: ____________________\nChange the verbs in the following sentences into the Passive Voice. The original subject can be omitted in the new sentence.",
+        "items": [
+          "1. We can cook fish in several ways. → [Fish can be cooked in several ways.|Fish can be cooked in several ways.|Modal passive: can be + past participle.]",
+          "2. Everyone said that the football star is staying in Hong Kong. → [It was said that the football star was staying in Hong Kong./The football star was said to be staying in Hong Kong.|It was said that the football star was staying in Hong Kong.|Reporting passive with backshift.]",
+          "3. He has not yet done his assignment even after the long holiday. → [His assignment has not yet been done even after the long holiday.|His assignment has not yet been done even after the long holiday.|Present perfect passive: has not been + past participle.]",
+          "4. The students were organizing a treasure hunt activity in the school campus. → [A treasure hunt activity was being organized in the school campus.|A treasure hunt activity was being organized in the school campus.|Past continuous passive: was being + past participle.]",
+          "5. A cluttered home may stress us out and wear us down. → [We may be stressed out|We may be stressed out|Modal passive: may be + past participle.] and [worn down|worn down|Keep the parallel passive form for the second phrasal verb.].",
+          "6. We are going to organize a swap party at school. → [A swap party is going to be organized at school.|A swap party is going to be organized at school.|Be going to passive.]",
+          "7. They saw people swapping clothes in excitement. → [People were seen swapping clothes in excitement.|People were seen swapping clothes in excitement.|With see + object + -ing, use were seen + -ing.]",
+          "8. People generally believe that scammers often use emails to trick people out of passwords. → [It is generally believed that|It is generally believed that|Reporting passive: It is generally believed that …] people are often [tricked out of passwords|tricked out of passwords|Passive of trick someone out of something.] by scammers who use emails.",
+          "9. You should inform everybody of the rules and regulations. → [Everybody should be informed of the rules and regulations.|Everybody should be informed of the rules and regulations.|Use inform somebody of something.]",
+          "10. The manager tells us to prepare snacks and drinks for all visitors. → [We are told to prepare snacks and drinks for all visitors.|We are told to prepare snacks and drinks for all visitors.|Passive reporting structure: are told to + infinitive.]",
+          "11. We do not accept clothes which are not in good condition. → [Clothes which are not in good condition are not accepted.|Clothes which are not in good condition are not accepted.|Present simple negative passive.]",
+          "12. Sarah can sew badges with our logo on every garment. → [Badges with our logo can be sewn on every garment.|Badges with our logo can be sewn on every garment.|Modal passive: can be + past participle.]",
+          "13. Everyone believes that we should throw away things that no longer work. → [It is believed that|It is believed that|Reporting passive: It is believed that …] things that no longer work should be [thrown away|thrown away|Modal passive with a phrasal verb: should be thrown away.].",
+          "14. Miss Ng has given each 2D student a homemade cookie. → [Each 2D student has been given a homemade cookie.|Each 2D student has been given a homemade cookie.|Present perfect passive: has been given.]",
+          "15. In September 2018, a local woman’s online boyfriend cheated her out of more than 100 million dollars. → [In September 2018, she was cheated out of more than 100 million dollars.|In September 2018, she was cheated out of more than 100 million dollars.|Past simple passive of cheat someone out of something.]"
+        ]
       }
     ]
   }
@@ -1122,7 +1147,7 @@ function renderInputBlank(tok, st) {
   const wrap = document.createElement('span');
   wrap.className = 'iw';
   const inp = document.createElement('input');
-  inp.className = 'ans';
+  inp.className = st.subject.key === 'passive-voice' && st.subject.exercises.some(ex => ex.title === 'S2 Passive Voice Exercise 1' && ex.items.some(item => item.includes(tok.primary))) ? 'ans long-answer' : 'ans';
   inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false;
   inp.dataset.answers = tok.answers.join('/');
   inp.dataset.primary = tok.primary;
